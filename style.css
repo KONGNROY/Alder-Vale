@@ -1,0 +1,97 @@
+*{box-sizing:border-box}
+:root{--paper:#f7f5ed;--ink:#203529;--side:6.1vw;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
+a,button,summary{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+button{background:none;border:none;padding:0}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.45}
+.up{transform:rotate(-45deg)}.down{transform:rotate(90deg)}
+#home{min-height:680px;height:100svh;position:relative;isolation:isolate;color:white;background:#202818;display:flex;flex-direction:column;padding:0 var(--side)}
+.background,.background img,.background:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.background{z-index:-1}.background img{opacity:0;transition:opacity .85s}.background .current{opacity:1}
+.background:after{content:"";background:linear-gradient(90deg,#07140885,transparent 77%),linear-gradient(#09130885,transparent 31%,transparent 60%,#091008b8)}
+header,nav,.brand,.pill,.controls,.circle,.count,footer,.label,#caption{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:105px;border-bottom:1px solid #ffffff54;position:relative}
+.brand{font:clamp(26px,2.35vw,42px) Georgia,serif;letter-spacing:-.05em;gap:11px}
+.brand svg{height:1.57em;width:1.28em;stroke-width:1.35}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:3vw;font-size:15px}
+nav a:hover,footer>a:last-child:hover{text-decoration:underline;text-underline-offset:6px}
+.pill{width:fit-content;border-radius:100px;gap:27px;background:var(--ink);color:white;padding:0 25px;height:54px;font-size:15px;transition:.25s}
+.outline{border:1px solid #ffffffbf;background:transparent;height:47px;gap:20px;padding:0 21px}
+.intro{margin:auto 0;padding:32px 0}
+.label,.location{font:500 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.19em}
+.label:before{content:"";width:46px;height:1px;background:currentColor;margin-right:16px}
+h1,h2,h3{font-family:'Times New Roman',serif;font-weight:400;letter-spacing:-.05em}
+h1{font-size:min(8.65vw,14.2vh);line-height:.94;margin:30px 0 44px}
+em{font-weight:400}
+.intro .pill,.circle:hover,.outline:hover,.close{background:var(--paper);color:var(--ink)}
+.pill:hover:not(.outline){background:#d1dabf;color:#182c21}
+.controls{padding:0 0 5.5vh;gap:12px}
+.circle,.close{width:48px;height:48px;border:1px solid #ffffffad;border-radius:50%;justify-content:center;transition:.25s}
+.count{margin-left:17px;gap:16px;font-size:13px;letter-spacing:1px;color:#ffffffbf}
+#num{color:white}.track{height:1px;width:110px;background:#ffffff60}.track div{background:white;height:2px;width:33.333%;transition:.45s}
+#caption{margin-left:auto;text-align:right;gap:20px}
+#caption strong{display:block;font:26px Georgia,serif;letter-spacing:-.025em;margin-bottom:6px}
+#caption:hover strong{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.location{font-size:10px}
+.block{padding:clamp(72px,8vw,145px) var(--side)}
+h2{font-size:clamp(46px,5vw,90px);line-height:1.02;margin:24px 0 46px}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+#gallery button{text-align:left}
+figure{margin:0;overflow:hidden}
+figure img,#studio img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:.6s}
+figure img[src="568.webp"]{object-position:75%}
+button:hover figure img{transform:scale(1.04)}
+h3{font-size:clamp(24px,2.4vw,50px);margin:20px 0 7px;display:flex;align-items:center;justify-content:space-between}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:9vw}
+#services{background:#e6e8dc}
+details{border-top:1px solid #20352960}details:last-child{border-bottom:1px solid #20352960}
+summary{list-style:none;padding:24px 0;font:clamp(24px,2.2vw,44px) Georgia,serif;letter-spacing:-.035em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right}details[open] summary:after{content:'−'}
+p{line-height:1.7;max-width:52ch;margin:0 0 24px}
+#studio{align-items:center}
+#studio img{aspect-ratio:1/1.05}
+#studio h2{font-size:4.45vw;margin-bottom:32px}
+#studio .pill{margin-top:36px}
+footer{background:var(--ink);color:var(--paper);padding:55px var(--side);font-size:14px}
+dialog{background:var(--paper);border:none;width:min(92%,640px);padding:0;color:inherit;max-height:91svh}
+dialog::backdrop{background:#0a150cc9}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;right:12px;top:12px;font-size:30px;border:0}
+article{padding:clamp(24px,4vw,48px)}
+dialog h2{font-size:clamp(37px,4vw,52px);margin:20px 0 26px}
+dialog img{width:100%;display:block;max-height:43vh;object-fit:cover}
+label,small{display:block;font-size:13px;line-height:1.5}
+input,textarea{display:block;font:16px Arial;width:100%;padding:10px;background:transparent;color:inherit;border:1px solid #20352960;margin:5px 0 15px;border-radius:2px}
+#notice{margin-top:15px}#summary{white-space:pre-wrap;overflow-wrap:anywhere}#mail{margin-top:20px}
+[hidden],#menu{display:none}
+@media(max-width:900px){
+nav{display:none}#menu{display:grid;gap:7px;padding:12px 0 12px 10px}
+#menu span{width:26px;height:1px;background:white}
+header .pill{margin-left:auto;margin-right:18px}
+header{height:84px;z-index:2}
+nav.open{position:absolute;display:grid;top:100%;background:var(--ink);width:100%;padding:24px;gap:26px}
+h1{font-size:11vw}.split{gap:5vw}
+#caption strong{font-size:22px}.track{width:65px}
+}
+@media(max-width:700px){
+#home{min-height:600px}.background img{object-position:62% center}
+.background:after{background:linear-gradient(90deg,#04130677,transparent),linear-gradient(#07110785,transparent 24%,#04110522 55%,#030e05cc)}
+.brand{font-size:23px;gap:6px}
+header .pill{font-size:12px;gap:6px;padding:0 12px;height:37px;margin-right:6px}
+header .pill svg{width:15px}
+h1{font-size:13.4vw;margin:24px 0 32px;line-height:1}
+.label{font-size:10px;letter-spacing:.15em}.label:before{width:30px;margin-right:10px}
+.intro .pill{height:49px;font-size:14px;padding:0 19px;gap:20px}
+.controls{gap:9px;padding-bottom:32px}.count,#caption svg{display:none}
+#caption strong{font-size:20px;margin-bottom:2px}.location{font-size:9px}
+.circle{width:41px;height:41px}
+.split,#gallery{grid-template-columns:1fr;gap:36px}
+figure img{aspect-ratio:1.12}
+#studio h2{font-size:10vw}
+#services h2{margin-bottom:0}
+footer{flex-direction:column;gap:24px}
+}
+@media(max-width:370px){header .pill svg{display:none}.brand{font-size:20px}header .pill{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
